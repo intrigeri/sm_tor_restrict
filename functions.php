@@ -13,6 +13,8 @@ function reverse_ip($ip) {
 function tor_restrict_login_before_do() {
     global $login_username;
 
+    sq_change_text_domain('tor_restrict');
+
     if (!sqgetGlobalVar('REMOTE_ADDR', $remote_addr, SQ_SERVER)) {
         logout_error(_('Unable to establish remote connection address.'));
         die();
@@ -44,6 +46,8 @@ function tor_restrict_login_before_do() {
         logout_error(_('Use Tor to access this mailbox.'));
         die();
     }
+
+    sq_change_text_domain('squirrelmail');
 }
 
 ?>
