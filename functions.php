@@ -10,7 +10,7 @@ function reverse_ip($ip) {
     return "$regs[4].$regs[3].$regs[2].$regs[1]";
 }
 
-function do_tor_restrict() {
+function tor_restrict_login_before_do() {
     global $login_username;
 
     if (!sqgetGlobalVar('REMOTE_ADDR', $remote_addr, SQ_SERVER)) {
