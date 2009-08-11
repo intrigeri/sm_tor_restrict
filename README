@@ -1,0 +1,28 @@
+Description
+===========
+
+This plugin can restrict access to selected mailboxes to clients
+connecting through the Tor network.
+
+Configuration
+=============
+
+TODO
+
+In the future, the tor_restrict plugin operation mode will be
+controlled by the `tor_restrict_mode` setting value:
+
+- "opt_in" (default): the Tor restriction is disabled by default; any
+  user can voluntarily choose to enable it for his/her mailbox
+- "opt_out": the Tor restriction is enabled by default; any user
+  can voluntarily choose to disable it for his/her mailbox
+- "force_on": the Tor restriction is enabled for every mailbox; users
+  are not given any control over it. When he/she chooses this
+  operation mode, the mail server administrator should consider
+  setting-up a Tor hidden service instead.
+
+License
+=======
+
+This plugin is released under the GNU General Public License (see the
+file COPYING for details) v2 or greater.
