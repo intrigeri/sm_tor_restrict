@@ -4,9 +4,12 @@ if (!defined(SM_PATH)) {
     define('SM_PATH', '../../');
 }
 include_once(SM_PATH . 'include/validate.php');
+include_once(SM_PATH . 'plugins/tor_restrict/functions.php');
 
 global $color;
 displayPageHeader($color, 'None');
+
+sq_change_text_domain('tor_restrict');
 
 global $plugins;
 if (!in_array('tor_restrict', $plugins)) {
@@ -27,6 +30,13 @@ if (isset($_POST) && isset($_POST['submit'])) {
 $tor_restrict_enabled = getPref($data_dir, $username, 'tor_restrict_enabled');
 
 ?>
+<div style="margin: auto; width: 50%; background: white; border: black solid 1px; text-align: center;">
+  <?php if (connected_from_tor()): ?>
+    <span color="green"><?php echo _('You are currently connected through Tor.'); ?></span>
+  <?php else: ?>
+    <span color="red"><?php echo _('You are currently <strong>not</strong> connected through Tor.'); ?></span>
+  <?php endif; ?>
+</div>
 <form method="post" action="<?php echo $PHP_SELF ?>">
   <div>
     <input type="checkbox" id="tor_restrict_enabled" name="tor_restrict_enabled" value="true"

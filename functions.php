@@ -10,11 +10,7 @@ function reverse_ip($ip) {
     return "$regs[4].$regs[3].$regs[2].$regs[1]";
 }
 
-function tor_restrict_login_before_do() {
-    global $login_username;
-
-    sq_change_text_domain('tor_restrict');
-
+function connected_from_tor() {
     if (!sqgetGlobalVar('REMOTE_ADDR', $remote_addr, SQ_SERVER)) {
         logout_error(_('Unable to establish remote connection address.'));
         die();
@@ -43,6 +39,17 @@ function tor_restrict_login_before_do() {
                           $remote_reversed, $server_port, $server_reversed,
                           TORDNSEL_BASE);
     if ("127.0.0.2" != gethostbyname($dnsbl_query)) {
+        return FALSE;
+    }
+    return TRUE;
+}
+
+function tor_restrict_login_before_do() {
+    global $login_username;
+
+    sq_change_text_domain('tor_restrict');
+
+    if (!connected_from_tor()) {
         logout_error(_('Use Tor to access this mailbox.'));
         die();
     }
