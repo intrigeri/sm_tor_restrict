@@ -50,4 +50,19 @@ function tor_restrict_login_before_do() {
     sq_change_text_domain('squirrelmail');
 }
 
+function tor_restrict_optpage_register_block_do() {
+    global $optpage_blocks;
+
+    sq_change_text_domain('tor_restrict');
+
+    $optpage_blocks[] = array(
+        'name' => _('Tor restriction'),
+        'url' => sqm_baseuri() . 'plugins/tor_restrict/options.php',
+        'desc' => _('Enforce the use Tor in order to access your mailbox.'),
+        'js' => FALSE
+    );
+
+    sq_change_text_domain('squirrelmail');
+}
+
 ?>
