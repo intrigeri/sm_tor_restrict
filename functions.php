@@ -1,5 +1,10 @@
 <?php
 
+if (!defined(SM_PATH)) {
+    define('SM_PATH', '../../');
+}
+require_once(SM_PATH . 'functions/prefs.php');
+
 define(TORDNSEL_BASE, 'ip-port.exitlist.torproject.org');
 
 function reverse_ip($ip) {
@@ -44,12 +49,19 @@ function connected_from_tor() {
     return TRUE;
 }
 
+function is_restriction_enabled($username) {
+    global $data_dir;
+
+    $tor_restrict_enabled = getPref($data_dir, $username, 'tor_restrict_enabled');
+    return $tor_restrict_enabled ? TRUE : FALSE;
+}
+
 function tor_restrict_login_before_do() {
     global $login_username;
 
     sq_change_text_domain('tor_restrict');
 
-    if (!connected_from_tor()) {
+    if (is_restriction_enabled($login_username) && !connected_from_tor()) {
         logout_error(_('Use Tor to access this mailbox.'));
         die();
     }
