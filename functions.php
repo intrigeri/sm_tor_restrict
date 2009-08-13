@@ -1,6 +1,6 @@
 <?php
 
-if (!defined(SM_PATH)) {
+if (!defined('SM_PATH')) {
     define('SM_PATH', '../../');
 }
 require_once(SM_PATH . 'functions/prefs.php');
@@ -8,7 +8,7 @@ if (file_exists(SM_PATH . 'plugins/tor_restrict/config.php')) {
     include_once(SM_PATH . 'plugins/tor_restrict/config.php');
 }
 
-define(TORDNSEL_BASE, 'ip-port.exitlist.torproject.org');
+define('TORDNSEL_BASE', 'ip-port.exitlist.torproject.org');
 
 function reverse_ip($ip) {
     if (!ereg('([0-9]+)\.([0-9]+)\.([0-9]+)\.([0-9]+)',
