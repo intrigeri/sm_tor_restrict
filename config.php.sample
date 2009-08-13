@@ -1,6 +1,10 @@
 <?php
 
-// See the README file for configuration settings documentation.
+/*
+ * Configuration file for the Tor restrict SquirrelMail plugin.
+ *
+ * See the README file for more details on the configuration settings.
+ */
 
 global $tor_restrict_mode;
 

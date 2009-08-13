@@ -1,5 +1,15 @@
 <?php
 
+/**
+ * options.php
+ *
+ * Tor restrict SquirrelMail plugin
+ * Copyright © 2009 sm_tor_restrict coding crew -- Property is theft
+ *
+ * Licensed under the GNU GPL. For full terms see the file COPYING.
+ *
+ */
+
 if (!defined('SM_PATH')) {
     define('SM_PATH', '../../');
 }
