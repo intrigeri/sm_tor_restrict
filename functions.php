@@ -30,7 +30,7 @@ function connected_from_tor() {
     }
 
     if (!sqgetGlobalVar('SERVER_PORT', $server_port, SQ_SERVER)) {
-        logout_error(_('Unable to establish server address.'));
+        logout_error(_('Unable to establish server port.'));
         die();
     }
 
