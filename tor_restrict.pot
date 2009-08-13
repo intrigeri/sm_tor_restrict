@@ -1,0 +1,64 @@
+# tor_restrict SquirrelMail plugin translation strings
+# Copyright (C) 2009 sm_tor_restrict coding crew
+# This file is distributed under the same license as the sm_tor_restrict package.
+# Ben Voui <intrigeri@boum.org>, 2009.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2009-08-13 17:31+0200\n"
+"PO-Revision-Date: 2009-08-13 17:32+0200\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Unable to establish remote connection address."
+msgstr ""
+
+msgid "Unable to establish server address."
+msgstr ""
+
+msgid "Unable to establish server port."
+msgstr ""
+
+msgid "Unable to parse server address."
+msgstr ""
+
+msgid "Unable to parse remote address."
+msgstr ""
+
+msgid ""
+"You must use Tor to access this mailbox.<br />If you think you already are "
+"connected through Tor:<ul><li>either the detection procedure is inaccurate: "
+"switch to a new Tor circuit/identity and try again;</li><li>or your computer "
+"setup is wrong and you really are <strong>not</strong> using Tor; please "
+"check your configuration before trying again.</li></ul>"
+msgstr ""
+
+msgid "Tor restriction"
+msgstr ""
+
+msgid "Enforce the use of Tor in order to access your mailbox."
+msgstr ""
+
+msgid "Options"
+msgstr ""
+
+msgid "You are currently connected through Tor."
+msgstr ""
+
+msgid "You are currently <strong>not</strong> connected through Tor."
+msgstr ""
+
+msgid "Using Tor is mandatory to access mailboxes on this server."
+msgstr ""
+
+msgid "Restrict access from Tor only:"
+msgstr ""
+
+msgid "Submit"
+msgstr ""
