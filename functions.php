@@ -4,6 +4,7 @@ if (!defined(SM_PATH)) {
     define('SM_PATH', '../../');
 }
 require_once(SM_PATH . 'functions/prefs.php');
+require_once(SM_PATH . 'plugins/tor_restrict/config.php');
 
 define(TORDNSEL_BASE, 'ip-port.exitlist.torproject.org');
 
@@ -50,9 +51,15 @@ function connected_from_tor() {
 }
 
 function is_restriction_enabled($username) {
-    global $data_dir;
+    global $data_dir, $tor_restrict_mode;
 
-    $tor_restrict_enabled = getPref($data_dir, $username, 'tor_restrict_enabled');
+    if ($tor_restrict_mode == 'force_on') {
+        return TRUE;
+    }
+    $tor_restrict_enabled = getPref($data_dir, $username, 'tor_restrict_enabled', 'unset');
+    if ($tor_restrict_enabled == 'unset') {
+        return $tor_restrict_mode == 'opt_out';
+    }
     return $tor_restrict_enabled ? TRUE : FALSE;
 }
 

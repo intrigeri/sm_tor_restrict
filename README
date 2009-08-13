@@ -7,10 +7,8 @@ connecting through the Tor network.
 Configuration
 =============
 
-TODO
-
 In the future, the tor_restrict plugin operation mode will be
-controlled by the `tor_restrict_mode` setting value:
+controlled by the `$tor_restrict_mode` setting value, in config.php:
 
 - "opt_in" (default): the Tor restriction is disabled by default; any
   user can voluntarily choose to enable it for his/her mailbox
