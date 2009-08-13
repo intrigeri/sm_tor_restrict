@@ -9,6 +9,7 @@ if (file_exists('../../include/init.php')) {
 } else {
     require_once(SM_PATH . 'include/validate.php');
 }
+include_once(SM_PATH . 'functions/page_header.php');
 include_once(SM_PATH . 'plugins/tor_restrict/functions.php');
 if (file_exists(SM_PATH . 'plugins/tor_restrict/config.php')) {
     include_once(SM_PATH . 'plugins/tor_restrict/config.php');
@@ -37,27 +38,38 @@ if ($tor_restrict_mode != 'force_on' && isset($_POST) && isset($_POST['submit'])
 
 $tor_restrict_enabled = is_restriction_enabled($username);
 
+echo html_tag('table', '', 'center', $color[0], 'width="95%" cellpadding="1" cellspacing="0" border="0"') . "\n" .
+       html_tag('tr') . "\n" .
+         html_tag('td', '', 'center') .
+           '<b>' . _("Options") . ' - ' . _("Tor restriction") . "</b><br />\n" .
+           html_tag('table', '', '', '', 'width="100%" cellpadding="5" cellspacing="0" border="0"') . "\n" .
+             html_tag('tr') . "\n" .
+               html_tag('td', '', 'left', $color[4]) . "<br />\n";
+echo html_tag('p', connected_from_tor() ?
+                     _('You are currently connected through Tor.') :
+                     _('You are currently <strong>not</strong> connected through Tor.'),
+              'center', $color[9]);
+echo '</td></tr>';
+echo html_tag('tr') .
+       html_tag('td', '', 'center', $color[4]) . "\n" . '<hr style="width: 25%; height: 1px;" />' . "\n";
+if ($tor_restrict_mode == 'force_on') {
+    echo html_tag('p', _('Using Tor is mandatory to access mailboxes on this server.'));
+} else {
+  echo '<form method="post" action="<?php echo $PHP_SELF; ?>">' . "\n";
+  echo html_tag('table', '', '', '', 'width="100%" cellpadding="5" cellspacing="0" border="0"') . "\n";
+  echo html_tag('tr') .
+         html_tag('td',
+           html_tag('label', _('Restrict access from Tor only:'), '', '', 'for="tor_restrict_enabled"'),
+           'right', '', 'nowrap width="49%"') .
+         html_tag('td', '', 'left') .
+           '<input type="checkbox" id="tor_restrict_enabled" name="tor_restrict_enabled" value="true"' .
+           ($tor_restrict_enabled ? 'checked=checked' : '') . '/>';
+  echo '</td></tr>' . "\n";
+  echo html_tag('tr') .
+         html_tag('td', '&nbsp;') .
+         html_tag('td', '<input type="submit" value="' . _("Submit") . '" name="submit_tor_restrict" />',
+        'left') . "\n";
+  echo '</tr></table></form>' . "\n";
+}
 ?>
-<div style="margin: auto; width: 50%; background: white; border: black solid 1px; text-align: center;">
-  <?php if (connected_from_tor()): ?>
-    <span color="green"><?php echo _('You are currently connected through Tor.'); ?></span>
-  <?php else: ?>
-    <span color="red"><?php echo _('You are currently <strong>not</strong> connected through Tor.'); ?></span>
-  <?php endif; ?>
-</div>
-<?php if ($tor_restrict_mode == 'force_on'): ?>
-  <div>
-    <?php echo _('Using Tor is mandatory to access mailboxes on this server.'); ?>
-  </div>
-<?php else: ?>
-  <form method="post" action="<?php echo $PHP_SELF; ?>">
-    <div>
-      <input type="checkbox" id="tor_restrict_enabled" name="tor_restrict_enabled" value="true"
-             <?php echo ($tor_restrict_enabled) ? 'checked=checked' : '' ?> />
-      <label for="tor_restrict_enabled"><?php echo _('Restrict access from Tor only'); ?></label>
-    </div>
-    <div>
-      <input type="submit" name="submit" value="<?php echo _('Save'); ?>" />
-    </div>
-  </form>
-<?php endif; ?>
+</td></tr></table></td></tr></table></body></html>
