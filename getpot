@@ -1,0 +1,5 @@
+#!/bin/sh
+
+xgettext \
+	--keyword=_ -keyword=N_ --default-domain=tor_restrict --no-location -L php \
+	*.php --output=tor_restrict.pot
