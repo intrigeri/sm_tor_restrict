@@ -4,7 +4,9 @@ if (!defined(SM_PATH)) {
     define('SM_PATH', '../../');
 }
 require_once(SM_PATH . 'functions/prefs.php');
-require_once(SM_PATH . 'plugins/tor_restrict/config.php');
+if (file_exists(SM_PATH . 'plugins/tor_restrict/config.php')) {
+    include_once(SM_PATH . 'plugins/tor_restrict/config.php');
+}
 
 define(TORDNSEL_BASE, 'ip-port.exitlist.torproject.org');
 
