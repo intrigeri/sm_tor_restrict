@@ -4,8 +4,8 @@ if (!defined('SM_PATH')) {
     define('SM_PATH', '../../');
 }
 
-if (file_exists('../../include/init.php')) {
-    require('../../include/init.php');
+if (file_exists(SM_PATH . 'include/init.php')) {
+    require(SM_PATH . 'include/init.php');
 } else {
     require_once(SM_PATH . 'include/validate.php');
 }
