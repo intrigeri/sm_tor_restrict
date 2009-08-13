@@ -2,7 +2,7 @@
 
 function squirrelmail_plugin_init_tor_restrict() {
     global $squirrelmail_plugin_hooks;
-    
+
     $squirrelmail_plugin_hooks['login_before']['tor_restrict'] = 'tor_restrict_login_before';
     $squirrelmail_plugin_hooks['optpage_register_block']['tor_restrict'] = 'tor_restrict_optpage_register_block';
 }
