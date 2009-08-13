@@ -8,6 +8,36 @@
 
 global $tor_restrict_mode;
 
+/***********************************
+ *** Tor restrict operation mode ***
+ ***********************************/
+
+/* opt_in
+ * ------
+ *
+ * Users can voluntarily choose to enable the restriction for their mailbox.
+ * (default)
+ */
 $tor_restrict_mode = 'opt_in';
+
+/* opt_out
+ * -------
+ *
+ * Restriction is enabled by default. Users can choose to disable it
+ * for their mailbox.
+ */
+//$tor_restrict_mode = 'opt_out';
+
+/* force_on
+ * --------
+ *
+ * Restriction is enabled unconditionally for all users.
+ *
+ * /!\ If you are inclined to use this mode, you should probably instead limit
+ *     access to your server through a Tor hidden service.
+ *     See https://www.torproject.org/docs/tor-hidden-service.html for
+ *     more details on how to do so.
+ */
+//$tor_restrict_mode = 'force_on';
 
 ?>

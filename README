@@ -12,14 +12,15 @@ Copy the config.php.sample file to config.php and edit it.
 The tor_restrict plugin operation mode will be controlled by the
 `$tor_restrict_mode` setting value, in config.php:
 
-- "opt_in" (default): the Tor restriction is disabled by default; any
-  user can voluntarily choose to enable it for his/her mailbox
-- "opt_out": the Tor restriction is enabled by default; any user
-  can voluntarily choose to disable it for his/her mailbox
+- "opt_in" (default): the Tor restriction is disabled by default;
+  users can voluntarily choose to enable it for their mailbox.
+- "opt_out": the Tor restriction is enabled by default; users
+  can voluntarily choose to disable it for their mailbox.
 - "force_on": the Tor restriction is enabled for every mailbox; users
-  are not given any control over it. When he/she chooses this
-  operation mode, the mail server administrator should consider
-  setting-up a Tor hidden service instead.
+  are not given any control over it. Instead of using this mode,
+  setting-up a Tor hidden service is probably a better option. See
+  https://www.torproject.org/docs/tor-hidden-service.html for more
+  details on how to do so.
 
 Contributing
 ------------
