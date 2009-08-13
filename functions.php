@@ -78,7 +78,7 @@ function is_restriction_enabled($username) {
 function tor_restrict_login_before_do() {
     global $login_username;
 
-    sq_change_text_domain('tor_restrict');
+    sq_change_text_domain('tor_restrict', SM_PATH . 'plugins/tor_restrict/locale');
 
     if (is_restriction_enabled($login_username) && !connected_from_tor()) {
         logout_error(_('You must use Tor to access this mailbox.<br />' .
@@ -97,7 +97,7 @@ function tor_restrict_login_before_do() {
 function tor_restrict_optpage_register_block_do() {
     global $optpage_blocks;
 
-    sq_change_text_domain('tor_restrict');
+    sq_change_text_domain('tor_restrict', SM_PATH . 'plugins/tor_restrict/locale');
 
     $optpage_blocks[] = array(
         'name' => _('Tor restriction'),

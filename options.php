@@ -28,7 +28,7 @@ if (file_exists(SM_PATH . 'plugins/tor_restrict/config.php')) {
 global $color;
 displayPageHeader($color, 'None');
 
-sq_change_text_domain('tor_restrict');
+sq_change_text_domain('tor_restrict', SM_PATH . 'plugins/tor_restrict/locale');
 
 global $plugins;
 if (!in_array('tor_restrict', $plugins)) {
