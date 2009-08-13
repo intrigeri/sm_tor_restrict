@@ -1,5 +1,7 @@
 <?php
 
+// See the README file for configuration settings documentation.
+
 global $tor_restrict_mode;
 
 $tor_restrict_mode = 'opt_in';
