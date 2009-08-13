@@ -2,7 +2,7 @@ Tor restrict SquirrelMail plugin
 ================================
 
 This plugin can restrict access to selected mailboxes to clients
-connecting through the Tor network.
+connecting through the Tor network (https://www.torproject.org).
 
 Configuration
 -------------
