@@ -3,7 +3,12 @@
 if (!defined('SM_PATH')) {
     define('SM_PATH', '../../');
 }
-include_once(SM_PATH . 'include/validate.php');
+
+if (file_exists('../../include/init.php')) {
+    require('../../include/init.php');
+} else {
+    require_once(SM_PATH . 'include/validate.php');
+}
 include_once(SM_PATH . 'plugins/tor_restrict/functions.php');
 if (file_exists(SM_PATH . 'plugins/tor_restrict/config.php')) {
     include_once(SM_PATH . 'plugins/tor_restrict/config.php');
