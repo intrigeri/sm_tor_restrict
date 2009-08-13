@@ -35,4 +35,13 @@ function tor_restrict_optpage_register_block() {
     tor_restrict_optpage_register_block_do();
 }
 
+function tor_restrict_info() {
+    return array(
+                  'english_name' => 'Tor restrict',
+                  'version' => '0.9.1',
+                  'requires_configuration' => 0,
+                  'summary' => 'Restrict access to selected mailboxes to clients connecting through the Tor network'
+	        );
+}
+
 ?>
