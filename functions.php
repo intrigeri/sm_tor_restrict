@@ -102,7 +102,7 @@ function tor_restrict_optpage_register_block_do() {
     $optpage_blocks[] = array(
         'name' => _('Tor restriction'),
         'url' => sqm_baseuri() . 'plugins/tor_restrict/options.php',
-        'desc' => _('Enforce the use Tor in order to access your mailbox.'),
+        'desc' => _('Enforce the use of Tor in order to access your mailbox.'),
         'js' => FALSE
     );
 
