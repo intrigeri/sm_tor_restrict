@@ -27,11 +27,11 @@ if (!in_array('tor_restrict', $plugins)) {
 
 global $data_dir, $username, $tor_restrict_mode;
 
-if ($tor_restrict_mode != 'force_on' && isset($_POST) && isset($_POST['submit'])) {
+if ($tor_restrict_mode != 'force_on' && isset($_POST) && isset($_POST['tor_restrict_submit'])) {
     if (isset($_POST['tor_restrict_enabled']) && $_POST['tor_restrict_enabled'] == 'true') {
-        $tor_restrict_enabled = true;
+        $tor_restrict_enabled = 1;
     } else {
-        $tor_restrict_enabled = false;
+        $tor_restrict_enabled = 0;
     }
     setPref($data_dir, $username, 'tor_restrict_enabled', $tor_restrict_enabled);
 }
@@ -67,7 +67,7 @@ if ($tor_restrict_mode == 'force_on') {
   echo '</td></tr>' . "\n";
   echo html_tag('tr') .
          html_tag('td', '&nbsp;') .
-         html_tag('td', '<input type="submit" value="' . _("Submit") . '" name="submit_tor_restrict" />',
+         html_tag('td', '<input type="submit" value="' . _("Submit") . '" name="tor_restrict_submit" />',
         'left') . "\n";
   echo '</tr></table></form>' . "\n";
 }

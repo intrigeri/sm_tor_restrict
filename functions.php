@@ -62,7 +62,7 @@ function is_restriction_enabled($username) {
     if ($tor_restrict_enabled == 'unset') {
         return $tor_restrict_mode == 'opt_out';
     }
-    return $tor_restrict_enabled ? TRUE : FALSE;
+    return $tor_restrict_enabled != '0' ? TRUE : FALSE;
 }
 
 function tor_restrict_login_before_do() {
