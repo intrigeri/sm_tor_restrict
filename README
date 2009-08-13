@@ -1,11 +1,11 @@
-Description
-===========
+Tor restrict SquirrelMail plugin
+================================
 
 This plugin can restrict access to selected mailboxes to clients
 connecting through the Tor network.
 
 Configuration
-=============
+-------------
 
 Copy the config.php.sample file to config.php and edit it.
 
@@ -21,8 +21,26 @@ The tor_restrict plugin operation mode will be controlled by the
   operation mode, the mail server administrator should consider
   setting-up a Tor hidden service instead.
 
+Contributing
+------------
+
+Source is maintained using Git. In order to get a copy of the repository,
+please issue:
+
+  $ git clone git://git.immerda.ch/sm_tor_restrict.git
+
+Changes
+-------
+
+The version number can be read in the `version` file.
+
+For further details, please have a look at the history in source repository.
+Using a web browser, it can be seen by visiting:
+
+  http://git.immerda.ch/?p=sm_tor_restrict.git;a=shortlog
+
 License
-=======
+-------
 
 This plugin is released under the GNU General Public License (see the
 file COPYING for details) v2 or greater.
