@@ -55,7 +55,7 @@ echo html_tag('tr') .
 if ($tor_restrict_mode == 'force_on') {
     echo html_tag('p', _('Using Tor is mandatory to access mailboxes on this server.'));
 } else {
-  echo '<form method="post" action="<?php echo $PHP_SELF; ?>">' . "\n";
+  echo '<form method="post" action="' . $PHP_SELF . '">' . "\n";
   echo html_tag('table', '', '', '', 'width="100%" cellpadding="5" cellspacing="0" border="0"') . "\n";
   echo html_tag('tr') .
          html_tag('td',
