@@ -71,7 +71,13 @@ function tor_restrict_login_before_do() {
     sq_change_text_domain('tor_restrict');
 
     if (is_restriction_enabled($login_username) && !connected_from_tor()) {
-        logout_error(_('Use Tor to access this mailbox.'));
+        logout_error(_('You must use Tor to access this mailbox.<br />' .
+		       'If you think you already are connected through Tor:' .
+		       '<ul>' .
+		       '<li>either the detection procedure is inaccurate: switch to a new Tor circuit/identity and try again;</li>' .
+		       '<li>or your computer setup is wrong and you really are <strong>not</strong> using Tor; please check your configuration before trying again.</li>' .
+		       '</ul>'
+		       ));
         die();
     }
 
